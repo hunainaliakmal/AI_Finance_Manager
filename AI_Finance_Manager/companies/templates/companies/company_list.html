@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Companies{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3><i class="bi bi-building"></i> Companies</h3>
+    <a href="{% url 'companies:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Company</a>
+</div>
+<form method="get" class="mb-3 d-flex" style="max-width:300px;">
+    <input type="text" name="q" value="{{ query }}" class="form-control me-2" placeholder="Search companies...">
+    <button class="btn btn-outline-secondary">Search</button>
+</form>
+<div class="table-responsive">
+<table class="table table-striped bg-white shadow-sm">
+    <thead><tr><th>Name</th><th>Country</th><th>Currency</th><th>Fiscal Year Start</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for company in companies %}
+        <tr>
+            <td>{{ company.name }}</td>
+            <td>{{ company.country }}</td>
+            <td>{{ company.currency }}</td>
+            <td>{{ company.fiscal_year_start }}</td>
+            <td>
+                <a href="{% url 'companies:update' company.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a href="{% url 'companies:delete' company.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="5" class="text-center text-muted">No companies yet. Add your first company.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
